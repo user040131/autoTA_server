@@ -52,6 +52,8 @@ dependencies {
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
     testImplementation("org.springframework.boot:spring-boot-starter-security-test")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    // 테스트는 PostgreSQL 없이 H2로 돈다
+    testRuntimeOnly("com.h2database:h2")
 }
 
 tasks.withType<Test> {
