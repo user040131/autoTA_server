@@ -2,7 +2,7 @@
 #   PR            빌드·테스트, 매니페스트 렌더링
 #   develop push  빌드·테스트 → 이미지 빌드 → GHCR 푸시 → AKS 배포
 #   수동 실행     develop에서 실행하면 push와 같다. 클러스터를 다시 올린 뒤 현재 develop을 내보낼 때 쓴다.
-# core-api 테스트는 아직 저장소에 없어(.gitignore) 지금은 컴파일과 패키징만 검증한다.
+# 테스트는 H2로 돌아 DB와 브로커가 필요 없다.
 # 배포 잡은 저장소 변수 AKS_DEPLOY가 true일 때만 돈다. 클러스터가 없거나 내려 둔 동안에는 꺼 둔다(deploy/README.md).
 # paths 필터로 도는 워크플로라 브랜치 보호의 필수 체크로 걸지 않는다(git-convention §4).
 
@@ -48,6 +48,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       # gradlew는 실행 권한 없이 커밋돼 있어 sh로 부른다.
       - run: sh ./gradlew build
+        env:
+          PYTEST_PYTHONCOMMAND: python3
       # 매니페스트가 깨졌으면 머지 전에 잡는다.
       - name: 매니페스트 렌더링
         working-directory: deploy
